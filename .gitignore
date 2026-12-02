@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+.next/
+out/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+*.log
+.env*
+!.env.example
+.DS_Store
+data/
+.workspace-tests/

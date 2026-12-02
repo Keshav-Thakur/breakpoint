@@ -1,0 +1,52 @@
+{
+  "name": "breakpoint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:foundation": "node --env-file=.env.local scripts/apply-supabase-foundation.mjs",
+    "db:admin": "node --env-file=.env.local scripts/apply-supabase-admin.mjs",
+    "db:grant-admin": "node --env-file=.env.local scripts/grant-breakpoint-admin.mjs",
+    "db:test-admin": "node --env-file=.env.local scripts/test-admin-db.mjs",
+    "db:learner-access": "node --env-file=.env.local scripts/apply-learner-access.mjs",
+    "db:backup": "node --env-file=.env.local scripts/backup-supabase.mjs",
+    "db:verify-backup": "node --env-file=.env.local scripts/verify-breakpoint-backup.mjs",
+    "db:test-learner-identity": "node --env-file=.env.local scripts/test-learner-identity-db.mjs",
+    "db:test-learner-concurrency": "node --env-file=.env.local scripts/test-learner-concurrency-db.mjs",
+    "db:test-learner-adapter": "BREAKPOINT_RUN_DB_TESTS=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run lib/cloud-sync/postgres.integration.test.ts",
+    "db:test-learner-live": "BREAKPOINT_RUN_LIVE_TESTS=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run lib/cloud-sync/live.integration.test.ts",
+    "db:test-learner-browser": "node --env-file=.env.local scripts/test-learner-browser.mjs"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@supabase/supabase-js": "^2.99.0",
+    "@xyflow/react": "^12.12.1",
+    "lucide-react": "^1.68.0",
+    "next": "16.4.5",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.10.1",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.4",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "fake-indexeddb": "^6.2.4",
+    "tailwindcss": "^4.3.4",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
