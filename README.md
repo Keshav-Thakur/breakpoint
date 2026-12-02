@@ -267,3 +267,5 @@ is actually modeled and tested. Prices are illustrative, not cloud quotes.
 - `scenarios/` — URL-shortener seed and reusable scenarios.
 - `@types/simulation.ts` — shared simulation contracts.
 
+
+
